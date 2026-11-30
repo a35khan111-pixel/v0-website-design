@@ -69,6 +69,10 @@ export default function ContactPage() {
       window.gtag?.("event", "conversion", {
         send_to: "AW-442653461/FGgKCOaXsJsYEJW2idMB",
       })
+      // Google Ads conversion: "RR Contact form sent"
+      window.gtag?.("event", "conversion", {
+        send_to: "AW-442653461/vjftCKHeocEdEJW2idMB",
+      })
 
       setSubmitted(true)
     } catch (err) {
