@@ -5,6 +5,7 @@ import { useEffect } from "react"
 declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[]
+    gtag?: (...args: unknown[]) => void
   }
 }
 
@@ -41,6 +42,10 @@ export function AnalyticsTracker() {
           event: "consultation_booking_click",
           link_url: href,
           page_location: window.location.pathname,
+        })
+        // Google Ads conversion: "RR Booking button click"
+        window.gtag?.("event", "conversion", {
+          send_to: "AW-442653461/bEhLCO74pcEdEJW2idMB",
         })
       } else if (href.startsWith("tel:")) {
         window.dataLayer.push({
