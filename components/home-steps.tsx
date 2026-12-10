@@ -1,0 +1,53 @@
+import { Ear, Map, Search } from "lucide-react"
+import { BookButton, Eyebrow, Heading } from "./home-ui"
+
+const steps = [
+  {
+    icon: Ear,
+    title: "We listen",
+    text: "Tell us about your child, what they find hard and what you’ve already tried.",
+  },
+  {
+    icon: Search,
+    title: "We find the gaps",
+    text: "With 25 years of experience, we spot why reading hasn’t clicked yet.",
+  },
+  {
+    icon: Map,
+    title: "We map the way forward",
+    text: "You leave the call with clear next steps for your child.",
+  },
+]
+
+export function HomeSteps() {
+  return (
+    <section className="bg-white py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <Eyebrow>Getting started</Eyebrow>
+          <Heading className="mt-3 text-5xl md:text-6xl">Your free consultation</Heading>
+          <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
+            Clarity, not pressure. Three simple steps.
+          </p>
+        </div>
+        <ol className="mt-14 grid gap-6 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="relative rounded-3xl bg-[#00A7B7]/[0.06] p-8">
+              <span className="font-[family-name:var(--font-rr-heading)] text-6xl text-[#00A7B7]/30">
+                {i + 1}
+              </span>
+              <div className="mt-2 flex h-12 w-12 items-center justify-center rounded-full bg-[#00A7B7] text-white">
+                <s.icon className="h-6 w-6" />
+              </div>
+              <Heading as="h3" className="mt-5 text-3xl">{s.title}</Heading>
+              <p className="mt-2 text-base leading-relaxed text-[#4a5a5e]">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12 text-center">
+          <BookButton />
+        </div>
+      </div>
+    </section>
+  )
+}
