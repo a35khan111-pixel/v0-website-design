@@ -1,10 +1,12 @@
-import { HeroSection } from "@/components/hero-section"
-import { ProgramsSection } from "@/components/programs-section"
-import { FounderSection } from "@/components/founder-section"
-import { TestimonialsSection } from "@/components/testimonials-section"
-import { ConsultationSection } from "@/components/consultation-section"
-import { PricingSection } from "@/components/pricing-section"
-import { CTASection } from "@/components/cta-section"
+import { bebas, montserrat } from "@/components/home-fonts"
+import { HomeHero } from "@/components/home-hero"
+import { HomeSigns } from "@/components/home-signs"
+import { HomeServices } from "@/components/home-services"
+import { HomeReviews } from "@/components/home-reviews"
+import { HomeFounder } from "@/components/home-founder"
+import { HomeSteps } from "@/components/home-steps"
+import { HomePricing } from "@/components/home-pricing"
+import { HomeClosing } from "@/components/home-closing"
 import { StickyCTA } from "@/components/sticky-cta"
 
 const localBusinessSchema = {
@@ -38,14 +40,17 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
-      <main>
-        <HeroSection />
-        <ProgramsSection />
-        <FounderSection />
-        <TestimonialsSection />
-        <ConsultationSection />
-        <PricingSection />
-        <CTASection />
+      <main
+        className={`${bebas.variable} ${montserrat.variable} bg-white font-[family-name:var(--font-rr-body)] text-[#14262b]`}
+      >
+        <HomeHero />
+        <HomeSigns />
+        <HomeServices />
+        <HomeReviews />
+        <HomeFounder />
+        <HomeSteps />
+        <HomePricing />
+        <HomeClosing />
       </main>
       <StickyCTA />
     </>
